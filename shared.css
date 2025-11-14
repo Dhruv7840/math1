@@ -1,0 +1,132 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, red, blue);
+  background-size: 200% 100%;
+  animation: gradientSlide 6s ease-in-out infinite alternate;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark {
+  background: linear-gradient(135deg, rgb(44, 62, 80), rgb(76, 161, 175));
+  color: white;
+}
+
+h1, h2 {
+  color: white;
+  text-shadow: 1px 1px 2px black;
+  text-align: center;
+}
+
+#clock {
+  font-family: 'Courier New', monospace;
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+
+.calculator-wrapper, .section {
+  background-color: rgb(30,30,30);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+#display {
+  width: 370px;
+  height: 60px;
+  font-size: 2em;
+  text-align: right;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 10px;
+  background-color: rgb(51, 51, 51);
+  color: white;
+  padding: 5px 15px;
+}
+
+.calculator-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.calculator-buttons button {
+  font-size: 1.3em;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background-color: rgb(85, 85, 85);
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: rgb(100, 100, 255);
+}
+
+.history {
+  background: rgb(43, 43, 43);
+  color: white;
+  border-radius: 10px;
+  padding: 10px;
+  height: 100px;
+  overflow-y: auto;
+  margin-top: 10px;
+  font-family: monospace;
+}
+
+.tool {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.tool input {
+  margin: 5px;
+  padding: 5px;
+  width: 100px;
+  border-radius: 5px;
+  border: none;
+  font-size: 1em;
+}
+
+.tool button {
+  margin: 5px;
+  padding: 5px 10px;
+  font-size: 1em;
+  border-radius: 5px;
+  border: none;
+  background-color:blue;
+  color: white;
+  cursor: pointer;
+}
+
+.glow {
+  color: rgb(0, 170, 255);
+  text-shadow: 0 0 5px rgb(0, 170, 255), 0 0 10px rgb(0, 170, 255),
+               0 0 15px rgb(0, 170, 255), 0 0 20px rgb(0, 170, 255);
+}
+
+.result {
+  color: rgb(0, 170, 255);
+  text-shadow: 0 0 5px rgb(0, 170, 255), 0 0 10px rgb(0, 170, 255),
+               0 0 15px rgb(0, 170, 255), 0 0 20px rgb(0, 170, 255);
+}
+
+@keyframes gradientSlide {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes gradientAnimate {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}

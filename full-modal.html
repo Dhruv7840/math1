@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-in-One Tool</title>
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="full-modal.css">
+  </head>
+    <div id="myModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>Modal Title</h2>
+        <p>This is some content inside the modal!</p>
+      </div>
+    </div>
+
+    <h1 class="glow">All-in-One Tool</h1>
+    <div id="clock"></div>
+
+    <div class="calculator-wrapper">
+      <input type="text" id="display" readonly placeholder="0">
+      <div class="calculator-buttons">
+        <button data-value="7">7</button>
+        <button data-value="8">8</button>
+        <button data-value="9">9</button>
+        <button data-value="+">+</button>
+
+        <button data-value="4">4</button>
+        <button data-value="5">5</button>
+        <button data-value="6">6</button>
+        <button data-value="-">-</button>
+
+        <button data-value="1">1</button>
+        <button data-value="2">2</button>
+        <button data-value="3">3</button>
+        <button data-value="*">*</button>
+
+        <button data-value="0">0</button>
+        <button data-value=".">.</button>
+        <button data-value="/">/</button>
+        <button data-value="=">=</button>
+
+        <button data-value="C">C</button>
+        <button data-value="Back">←</button>
+        <button data-value="MC">MC</button>
+        <button data-value="MR">MR</button>
+
+        <button data-value="rec">Rec</button>
+        <button data-value="pol">Pol</button>
+        <button data-value="nCr">nCr</button>
+        <button data-value="nPr">nPr</button>
+      </div>
+      <div id="history" class="history"></div>
+    </div>
+
+    <div id="math-section" class="section">
+      <h2>Math Tools</h2>
+      <div class="tool">
+        <h3 class="glow">Area of Rectangle</h3>
+        <input type="number" id="area-length" placeholder="Length">
+        <input type="number" id="area-width" placeholder="Width">
+        <button onclick="calcArea()">Calculate Area</button>
+        <div id="area-result" class="result"></div>
+      </div>
+
+      <div class="glow">--------------------------------------------------------------</div>
+
+      <div class="tool">
+        <h3 class="glow">Factorial</h3>
+        <input type="number" id="factorial-number" placeholder="Number">
+        <button onclick="calcFactorial()">Calculate Factorial</button>
+        <div id="factorial-result" class="result"></div>
+      </div>
+
+      <div class="glow">--------------------------------------------------------------</div>
+
+      <div class="tool">
+        <h3 class="glow">Biggest of 3 Numbers</h3>
+        <input type="number" id="biggest-1" placeholder="First">
+        <input type="number" id="biggest-2" placeholder="Second">
+        <input type="number" id="biggest-3" placeholder="Third">
+        <button onclick="findBiggestNum()">Find Biggest Num</button>
+        <div id="biggest-result" class="result"></div>
+      </div>
+
+      <div class="glow">--------------------------------------------------------------</div>
+
+      <div class="tool">
+        <h3 class="glow">Root Calculator</h3>
+        <input type="number" id="root-index" placeholder="Index (n)">
+        <input type="number" id="root-radicand" placeholder="Number">
+        <button onclick="calcRoot()">Calculate n-th Root</button>
+        <div id="root-result" class="result"></div>
+      </div>
+
+      <div class="glow">--------------------------------------------------------------</div>
+
+      <div class="tool">
+        <h3 class="glow">Average</h3>
+        <input type="text" id="average-numbers" placeholder="Numbers separated by commas">
+        <button onclick="calcAverage()">Calculate Average</button>
+        <div id="average-result" class="result"></div>
+      </div>
+
+      <div class="glow">--------------------------------------------------------------</div>
+
+      <div class="tool">
+        <h3 class="glow">Pythagorean Theorem</h3>
+        <input type="number" id="pythagorean-a" placeholder="Side a">
+        <input type="number" id="pythagorean-b" placeholder="Side b">
+        <button onclick="calcPythagorean()">Calculate Hypotenuse</button>
+        <div id="pythagorean-result" class="result"></div>
+      </div>
+
+      <div class="glow">--------------------------------------------------------------</div>
+
+      <div class="tool">
+        <h3 class="glow">Logarithm</h3>
+        <input type="number" id="log-number" placeholder="Number">
+        <input type="number" id="log-base" placeholder="Base (optional)">
+        <button onclick="calcLog()">Calculate Log</button>
+        <div id="log-result" class="result"></div>
+      </div>
+
+      <div class="glow">--------------------------------------------------------------</div>
+
+      <div class="tool">
+        <h3 class="glow">Exponent</h3>
+        <input type="number" id="exp-base" placeholder="Base">
+        <input type="number" id="exp-exponent" placeholder="Exponent">
+        <button onclick="calcExp()">Calculate Exponent</button>
+        <div id="exp-result" class="result"></div>
+      </div>
+
+      <div class="glow">--------------------------------------------------------------</div>
+
+      <div class="tool">
+        <h3 class="glow">Fibonacci</h3>
+        <input type="number" id="fib-n" placeholder="n">
+        <button onclick="calcFibonacci()">Calculate Fibonacci</button>
+        <div id="fib-result" class="result"></div>
+      </div>
+
+      <div class="glow">--------------------------------------------------------------</div>
+
+      <div class="tool">
+        <h3 class="glow">Stopwatch</h3>
+        <button onclick="startStopwatch()">Start</button>
+        <button onclick="stopStopwatch()">Stop</button>
+        <button onclick="resetStopwatch()">Reset</button>
+        <div id="time1" class="result">0s</div>
+      </div>
+
+      <div class="glow">--------------------------------------------------------------</div>
+
+      <div class="tool">
+        <h3 class="glow">Timer</h3>
+        <input type="number" id="timer" placeholder="Time">
+        <button onclick="startTimer()">Start Timer</button>
+        <div id="time2" class="result"></div>
+      </div>
+
+
+      <button class="open-btn">Open Modal</button>
+    </div>
+
+    <script src="shared.js"></script>
+    <script src="full-modal.js"></script>
+  </body>
+</html>
