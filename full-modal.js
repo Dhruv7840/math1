@@ -1,4 +1,4 @@
-const modal = document.getElementById('myModal');
+const modal = document.getElementById('modal');
 const openBtn = document.querySelector('.open-btn');
 const closeBtn = document.querySelector('.close-btn')
 
