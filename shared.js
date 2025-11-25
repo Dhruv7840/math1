@@ -143,14 +143,12 @@ if (display) {
       } catch {
         display.value = 'Error';
       }
-    } else if (e.key === 'Escape'){
-      display.value = '';
-    }
+    } else if (e.key === 'Escape') display.value = '';
   });
 }
 
 document.querySelectorAll('.calculator-buttons button').forEach(btn => {
-  btn.addEventListener('click', () => handleCalc(btn.dataset.value));
+  btn.addEventListener("click", () => handleCalc(btn.dataset.value));
 });
 
 function handleCalc(value) {
@@ -160,15 +158,15 @@ function handleCalc(value) {
     case '=':
       if (display.value.trim() === '') return;
       try {
-        const result = evalWithFunctions(display.value);
+        const result = evalWithCombinatorics(display.value);
         pushHistory(`${display.value} = ${result}`);
         display.value = result;
       } catch {
         display.value = 'Error';
       }
       break;
-    case 'MC': memory = 0; break;
-    case 'MR': display.value = display.value === '' ? memory : display.value + memory; break;
+    case 'MC': memory = ''; break;
+    case 'MR': display.value = display.value === '' ? memory : Number(display.value) + Number(memory); break;
     case 'nCr': display.value += 'nCr('; break;
     case 'nPr': display.value += 'nPr('; break;
     case 'pol': display.value += 'Pol('; break;
@@ -185,18 +183,15 @@ function factorial(n) {
 }
 
 function nCr(n, r) {
-  let f = 1, fr = 1, fnr = 1;
-  for (let i = 2; i <= n; i++) f *= i;
-  for (let i = 2; i <= r; i++) fr *= i;
-  for (let i = 2; i <= n - r; i++) fnr *= i;
-  return f / (fr * fnr);
+  if (n < r) return 'Error';
+  else {
+    return factorial(n) / (factorial(r) * factorial((n - r)));
+  }
 }
 
 function nPr(n, r) {
-  let f = 1, fnr = 1;
-  for (let i = 2; i <= n; i++) f *= i;
-  for (let i = 2; i <= n - r; i++) fnr *= i;
-  return f / fnr;
+  if (n < r) return 'Error';
+  else return factorial(n) / factorial((n - r));
 }
 
 function Pol(x, y) {
@@ -210,6 +205,28 @@ function Rec(r, thetaDeg) {
   const x = r * Math.cos(thetaRad);
   const y = r * Math.sin(thetaRad);
   return `x = ${x.toFixed(4)}, y = ${y.toFixed(4)}`;
+}
+
+function convertUnit() {
+  const raw = document.getElementById("unit-convert").innerText.trim();
+  const resultEl = document.getElementById("convert-result");
+  const value = parseFloat(raw);
+  const unit = raw.replace(/[0-9.]/g, "");
+  if (isNaN(value)) {
+    resultEl.innerText = "Error";
+    return;
+  }
+  if (unit === "cm") {
+    resultEl.innerText = `${value}cm = ${(value / 2.54).toFixed(3)}in`;
+  } else if (unit === "in") {
+    resultEl.innerText = `${value}in = ${(value * 2.54).toFixed(3)}cm`;
+  } else if (unit === "kg") {
+    resultEl.innerText = `${value}kg = ${(value * 2.20462).toFixed(3)}lb`;
+  } else if (unit === "lb") {
+    resultEl.innerText = `${value}lb = ${(value / 2.20462).toFixed(3)}kg`;
+  } else {
+    resultEl.innerText = "Error";
+  }
 }
 
 function evalWithCombinatorics(expr) {
@@ -244,9 +261,7 @@ function startStopwatch() {
   }, 1000);
 }
 
-function stopStopwatch() {
-  clearInterval(stopwatchInterval);
-}
+function stopStopwatch() { clearInterval(stopwatchInterval); }
 
 function resetStopwatch() {
   clearInterval(stopwatchInterval);
@@ -276,3 +291,40 @@ function startTimer() {
     }
   }, 1000);
 }
+
+const modeBtn = document.getElementById('mode-btn');
+const body = document.body;
+document.body.classList.add('light');
+
+modeBtn.addEventListener('click', () => {
+  if (body.classList.contains('light')) {
+    body.classList.remove('light');
+    body.classList.add('dark');
+  } else {
+    body.classList.remove('dark');
+    body.classList.add('light');
+  }
+});
+export default modeBtn;
+
+window.Tool = {
+  pushHistory,
+  calcArea,
+  calcFactorial,
+  findBiggestNum,
+  calcRoot,
+  calcAverage,
+  calcPythagorean,
+  calcLog,
+  calcExp,
+  calcFibonacci,
+  nCr,
+  nPr,
+  Pol,
+  Rec,
+  convertUnit,
+  startStopwatch,
+  stopStopwatch,
+  resetStopwatch,
+  startTimer
+};

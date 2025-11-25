@@ -14,6 +14,9 @@ body {
 
 body.dark {
   background: linear-gradient(135deg, rgb(44, 62, 80), rgb(76, 161, 175));
+  background-size: 200% 100%;
+  animation: gradientSlide 6s ease-in-out infinite alternate;
+  transition: background-color 0.3s, color 0.3s;
   color: white;
 }
 
@@ -65,7 +68,6 @@ h1, h2 {
   border: none;
   background-color: rgb(85, 85, 85);
   color: white;
-  cursor: pointer;
 }
 
 button:hover {
@@ -105,7 +107,6 @@ button:hover {
   border: none;
   background-color:blue;
   color: white;
-  cursor: pointer;
 }
 
 .glow {
@@ -118,6 +119,27 @@ button:hover {
   color: rgb(0, 170, 255);
   text-shadow: 0 0 5px rgb(0, 170, 255), 0 0 10px rgb(0, 170, 255),
                0 0 15px rgb(0, 170, 255), 0 0 20px rgb(0, 170, 255);
+}
+
+#mode-btn {
+  padding: 10px 10px;
+  margin: 5px;
+  font-size: 15px;
+  border-radius: 5px;
+  border: none;
+  background-color:blue;
+  color: white;
+}
+
+button {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.section-line {
+  border: none;
+  border-top: 2px solid rgba(142, 255, 255, 0.4);
+  margin: 20px 0;
 }
 
 @keyframes gradientSlide {
